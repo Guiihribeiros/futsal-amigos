@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prêmios do ano de 2026 do Os Amigos: artilheiro, garçom, cavalo, sumiço e goleiros.">
+<title>Anual 2026 · Os Amigos</title>
+<link rel="icon" href="img/escudo-os-amigos.png">
+<style>/* Os Amigos - visual novo (nov/2026).
+   Estrutura com a cara da GS na Area (preto, grafite e verde-lima): e ela quem cuida do site.
+   Conteudo com a identidade do Os Amigos: escudo e dourado para campeao, lider e podio.
+   Tema unico escuro, de proposito: a marca GS so existe no escuro. */
+:root{
+  color-scheme:dark;
+  --fundo:#0B0D0C; --cartao:#141816;
+  --marinho:#A6F000; --marinho-forte:#26302A; --titulo:#F2F5EE;
+  --ouro:#E8B85A; --ouro-txt:#EBC271; --ouro-bg:#2A2414;
+  --ink:#E3E8DF; --ink-2:#AEB6A8; --ink-3:#8A9385; --linha:#2A302B; --linha-2:#1F2421; --zebra:#171B19;
+  --amarelo:#E7C570; --amarelo-bg:#3A3118; --amarelo-mk:#D9A400;
+  --vermelho:#F2938C; --vermelho-bg:#3E201E; --vermelho-mk:#D2564F;
+  --verde:#B5F23D; --verde-bg:#24331A;
+  --cinza-bg:#232925;
+  --cam-branco:#FFFFFF; --cam-borda:#9AA394; --cam-azul:#4C7FE6;
+  --topo-bg:rgba(11,13,12,.9); --sombra:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.25);
+  --hero-1:#0F1310; --hero-2:#1B231C; --sobre-escuro:#FFFFFF; --sobre-escuro-2:#B9C2B0;
+  --gs-preto:#0B0D0C; --gs-lima:#A6F000;
+}
+
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html{scroll-behavior:smooth; scroll-padding-top:64px;}
+body{margin:0; background:var(--fundo); color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+  font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;}
+img{max-width:100%; display:block;}
+a{color:var(--marinho);}
+:focus-visible{outline:2px solid var(--ouro); outline-offset:2px;}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+.n,.jp,td.n,time,.placar-gols,.numeros dd{font-variant-numeric:tabular-nums;}
+.discreto{color:var(--ink-3);}
+
+/* ---------- menu fixo ---------- */
+.topo{position:sticky; top:0; z-index:20; background:var(--topo-bg);
+  backdrop-filter:saturate(1.4) blur(10px); -webkit-backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--linha);}
+.topo-in{display:flex; align-items:center; gap:20px; height:56px;}
+.marca{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--titulo);
+  font-family:Cinzel,Georgia,serif; font-weight:800; font-size:1.05rem; letter-spacing:.04em; flex:0 0 auto;}
+.menu{display:flex; gap:4px; margin-left:auto; overflow-x:auto; min-width:0; scrollbar-width:none;}
+.menu::-webkit-scrollbar{display:none;}
+.menu a{font-family:Montserrat,system-ui,sans-serif; font-weight:700; font-size:.78rem;
+  text-transform:uppercase; letter-spacing:.06em; color:var(--ink-2); text-decoration:none;
+  padding:7px 11px; border-radius:999px; white-space:nowrap; transition:background .15s,color .15s;}
+.menu a:hover{background:var(--cinza-bg); color:var(--titulo);}
+.menu a.ativo{background:var(--marinho-forte); color:#fff;}
+
+/* ---------- hero ---------- */
+.hero{color:var(--sobre-escuro); position:relative; overflow:hidden;
+  background:
+    radial-gradient(700px 380px at 85% -10%, rgba(226,174,72,.28), transparent 60%),
+    radial-gradient(600px 400px at 0% 110%, rgba(91,139,234,.25), transparent 60%),
+    linear-gradient(135deg,var(--hero-1),var(--hero-2));}
+/* linhas da quadra ao fundo */
+.hero::before{content:""; position:absolute; inset:0; opacity:.06; pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 118px, #fff 119px, #fff 121px, transparent 122px),
+    linear-gradient(90deg, transparent calc(50% - 1px), #fff calc(50% - 1px), #fff calc(50% + 1px), transparent calc(50% + 1px));}
+.hero-in{position:relative; display:grid; grid-template-columns:auto minmax(0,1fr); gap:20px 32px;
+  align-items:center; padding-top:44px; padding-bottom:40px;}
+.escudo{width:180px; height:180px; filter:drop-shadow(0 10px 30px rgba(0,0,0,.45));}
+.eyebrow{margin:0 0 6px; font-family:Montserrat,system-ui,sans-serif; font-weight:700; font-size:.74rem;
+  text-transform:uppercase; letter-spacing:.2em; color:var(--ouro);}
+.hero h1{margin:0; font-family:Cinzel,Georgia,serif; font-weight:800; line-height:.95;
+  font-size:clamp(2.6rem,8vw,5rem); letter-spacing:.02em; text-shadow:0 4px 24px rgba(0,0,0,.35);}
+.edicao{margin:10px 0 0; color:var(--sobre-escuro-2); font-size:.95rem;}
+.numeros{grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:12px 0 0;}
+.numeros div{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+  border-radius:14px; padding:14px 16px; min-width:0;}
+.numeros dt{font-family:Montserrat,system-ui,sans-serif; font-size:.66rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:.14em; color:var(--sobre-escuro-2); margin:0 0 4px;}
+.numeros dd{margin:0; font-family:Montserrat,system-ui,sans-serif; font-weight:800; font-size:2rem; line-height:1.05;}
+.numeros dd small{font-size:.9rem; font-weight:600; color:var(--sobre-escuro-2);}
+.numeros dd.txt{font-size:1.25rem; overflow-wrap:anywhere; text-transform:uppercase;}
+.numeros dd.txt small{display:block; text-transform:none; font-size:.8rem; margin-top:3px;}
+.prox{grid-column:1/-1; border-radius:14px; padding:14px 18px;
+  background:linear-gradient(90deg,rgba(226,174,72,.2),rgba(226,174,72,.05));
+  border:1px solid rgba(226,174,72,.45);}
+.prox-rot{margin:0 0 8px; font-family:Montserrat,system-ui,sans-serif; font-weight:700; font-size:.72rem;
+  text-transform:uppercase; letter-spacing:.14em; color:var(--ouro);}
+.prox ul{list-style:none; margin:0; padding:0; display:grid; gap:6px;}
+.prox li{display:grid; grid-template-columns:56px minmax(0,1fr) auto minmax(0,1fr); gap:10px; align-items:center;
+  font-family:Montserrat,system-ui,sans-serif; font-weight:700; text-transform:uppercase; font-size:.95rem;}
+.ph{font-variant-numeric:tabular-nums; color:var(--sobre-escuro-2); font-size:.82rem;}
+.pt.dir{text-align:right;}
+.px{color:var(--ouro); font-size:.8rem;}
+
+/* ---------- secoes ---------- */
+main{padding-top:8px;}
+section{margin-top:56px;}
+.sec-cab{margin-bottom:16px;}
+.sec-cab h2{margin:0; font-family:Montserrat,system-ui,sans-serif; font-weight:800; font-size:clamp(1.35rem,3vw,1.75rem);
+  color:var(--titulo); letter-spacing:-.01em; display:flex; align-items:center; gap:12px;}
+.sec-cab h2::before{content:""; width:6px; height:1.05em; border-radius:3px; background:var(--ouro); flex:0 0 auto;}
+.sec-cab p{margin:6px 0 0; color:var(--ink-2); font-size:.88rem; max-width:78ch;}
+.cartao{background:var(--cartao); border:1px solid var(--linha); border-radius:14px; box-shadow:var(--sombra);}
+.vazio{color:var(--ink-3); font-size:.88rem; padding:18px 10px; text-align:center;}
+.vazio.ok{color:var(--verde); font-weight:600;}
+
+/* ---------- campeoes ---------- */
+.campeoes{margin-top:-28px; position:relative; z-index:2; background:var(--cartao);
+  border:1.5px solid var(--ouro); border-radius:18px; box-shadow:var(--sombra); overflow:hidden;}
+.campeoes-cab{display:flex; align-items:center; gap:14px; padding:16px 20px;
+  background:linear-gradient(90deg,var(--ouro-bg),transparent);}
+.trofeu{font-size:2rem; line-height:1;}
+.campeoes h2{margin:0; font-family:Montserrat,system-ui,sans-serif; font-weight:800; font-size:1.1rem; color:var(--titulo);}
+.campeoes-de{margin:2px 0 0; font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-3);}
+.premios{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:var(--linha-2);
+  border-top:1px solid var(--linha-2);}
+.premio{background:var(--cartao); padding:14px 20px 16px;}
+.premio-rot{margin:0 0 4px; font-size:.66rem; text-transform:uppercase; letter-spacing:.14em; color:var(--ouro-txt); font-weight:700;}
+.premio-nome{margin:0; font-family:Montserrat,system-ui,sans-serif; font-size:1.2rem; font-weight:800;
+  color:var(--titulo); text-transform:uppercase; overflow-wrap:anywhere;}
+.premio.principal .premio-nome{font-size:1.45rem;}
+.premio-det{margin:2px 0 0; font-size:.84rem; color:var(--ink-2); font-variant-numeric:tabular-nums;}
+.premio-obs{margin:8px 0 0; padding-top:7px; border-top:1px dashed var(--linha); font-size:.72rem; line-height:1.4; color:var(--ink-3);}
+
+/* ---------- placares ---------- */
+.placares{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px;}
+.placar{border-radius:18px; padding:16px 18px 18px; color:var(--sobre-escuro);
+  background:linear-gradient(140deg,var(--hero-1),var(--hero-2)); box-shadow:var(--sombra);}
+.placar-meta{margin:0 0 12px; font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:var(--sobre-escuro-2);}
+.placar-corpo{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:10px;}
+.placar-time{display:flex; flex-direction:column; gap:3px; min-width:0;}
+.placar-time.dir{align-items:flex-end; text-align:right;}
+.placar-time b{font-family:Montserrat,system-ui,sans-serif; font-weight:800; font-size:clamp(1rem,3.6vw,1.3rem);
+  text-transform:uppercase; overflow-wrap:anywhere; line-height:1.1; color:var(--sobre-escuro-2);}
+.placar-time.venceu b{color:#fff;}
+.uni{font-size:.62rem; text-transform:uppercase; letter-spacing:.12em; color:var(--sobre-escuro-2); display:inline-flex; gap:5px; align-items:center;}
+.placar-gols{display:flex; align-items:center; gap:8px; font-family:Montserrat,system-ui,sans-serif; font-weight:800;}
+.placar-gols span{font-size:clamp(2rem,7vw,2.6rem); line-height:1; min-width:1.4em; text-align:center;
+  padding:6px 8px; border-radius:10px; background:rgba(255,255,255,.08); color:var(--sobre-escuro-2);}
+.placar-gols span.venceu{background:var(--ouro); color:#1A1404;}
+.placar-gols i{font-style:normal; color:var(--sobre-escuro-2); font-size:.9rem;}
+
+/* ---------- tabelas ---------- */
+.rolagem{overflow-x:auto;}
+table{width:100%; border-collapse:collapse; min-width:560px;}
+table.curta{min-width:0;}
+thead th{font-size:.64rem; text-transform:uppercase; letter-spacing:.11em; color:var(--ink-3); font-weight:700;
+  text-align:right; padding:11px 10px; border-bottom:1.5px solid var(--linha); white-space:nowrap;}
+thead th:nth-child(1),thead th:nth-child(2){text-align:left;}
+td{padding:11px 10px; border-bottom:1px solid var(--linha-2); text-align:right;}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:var(--zebra);}
+td.nome,td.motivo,td.pos{text-align:left;}
+td.nome{font-weight:700; color:var(--ink); line-height:1.2;}
+td.nome .sub,td.motivo .sub{display:block; font-size:.68rem; font-weight:500; color:var(--ink-3);
+  text-transform:uppercase; letter-spacing:.07em; margin-top:2px;}
+td.motivo{font-size:.84rem; color:var(--ink-2);}
+td.n{color:var(--ink);}
+td.forte{font-weight:800; color:var(--titulo);}
+td.alerta{color:var(--vermelho);}
+tr.lider{background:var(--ouro-bg) !important;}
+#classificacao td.nome{font-family:Montserrat,system-ui,sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:.01em;}
+.quad{display:inline-flex; align-items:center; justify-content:center; width:1.9em; height:1.9em; border-radius:50%;
+  font-size:.8rem; font-weight:700; background:var(--cinza-bg); color:var(--ink-2);}
+.quad.ouro{background:var(--ouro); color:#1A1404;}
+td.ultimos{text-align:right;}
+.forma{display:inline-flex; gap:3px;}
+.forma i{font-style:normal; width:20px; height:20px; border-radius:5px; display:inline-flex; align-items:center;
+  justify-content:center; font-size:.62rem; font-weight:800;}
+.f-v{background:var(--verde-bg); color:var(--verde);}
+.f-e{background:var(--cinza-bg); color:var(--ink-2);}
+.f-d{background:var(--vermelho-bg); color:var(--vermelho);}
+
+/* ---------- rodadas ---------- */
+.rodadas{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px;}
+.rodada{background:var(--cartao); border:1px solid var(--linha); border-radius:14px; padding:12px 14px 14px;}
+.rodada.proxima{border:1.5px solid var(--ouro); background:linear-gradient(180deg,var(--ouro-bg),var(--cartao) 60%);}
+.rodada-cab{display:flex; justify-content:space-between; align-items:center; font-size:.68rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:.11em; color:var(--ink-3);
+  border-bottom:1px solid var(--linha-2); padding-bottom:8px; margin-bottom:9px;}
+.selo-prox{margin-left:7px; padding:2px 7px; border-radius:999px; background:var(--ouro); color:#1A1404;
+  font-weight:800; font-size:.58rem; letter-spacing:.1em;}
+.rodada ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+.rodada li{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:6px 8px;
+  font-size:.8rem; padding-bottom:8px; border-bottom:1px dashed var(--linha-2);}
+.rodada li:last-child{padding-bottom:0; border-bottom:0;}
+.jt{color:var(--ink-2); overflow-wrap:anywhere; line-height:1.15; font-weight:600;}
+.jt.dir{text-align:right;}
+.jt.forte{color:var(--titulo); font-weight:800;}
+.jp{font-weight:800; font-size:.88rem; color:var(--titulo); background:var(--cinza-bg); padding:2px 9px;
+  border-radius:7px; white-space:nowrap;}
+.jp i{font-style:normal; color:var(--ink-3); padding:0 2px;}
+.jp.aguardando{color:var(--ink-3); background:transparent; border:1px dashed var(--linha); font-weight:600;}
+.rodada li.futuro .jt{color:var(--ink-2);}
+.mesa{grid-column:1/-1; font-size:.64rem; text-transform:uppercase; letter-spacing:.09em; color:var(--ink-3); text-align:center;}
+.mesa b{color:var(--ink-2);}
+.mesa.vazia{color:var(--amarelo);}
+/* ---------- destaque da grande final ---------- */
+/* Fica logo abaixo do hero e so existe enquanto a final nao foi jogada. Usa o dourado,
+   que no site e a cor de campeao/podio, e nao o lima da GS, que e cor de marca. */
+.fd{margin-top:-28px; position:relative; z-index:2; background:
+  linear-gradient(160deg,#1A1708 0%,var(--cartao) 55%);
+  border:1px solid rgba(232,184,90,.45); border-radius:18px; overflow:hidden;
+  box-shadow:var(--sombra);}
+.fd-cab{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+  gap:6px 16px; padding:14px 20px; border-bottom:1px solid rgba(232,184,90,.22);}
+.fd-selo{font-family:Montserrat,system-ui,sans-serif; font-weight:800; font-size:.82rem;
+  text-transform:uppercase; letter-spacing:.16em; color:var(--ouro-txt);}
+.fd-quando{margin:0; font-size:.8rem; color:var(--ink-2); font-variant-numeric:tabular-nums;}
+.fd-quando b{color:var(--titulo);}
+.fd-duelo{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:start; gap:12px; padding:20px;}
+.fd-time{min-width:0;}
+.fd-time.dir{text-align:right;}
+.fd-uni{display:block; font-size:.64rem; text-transform:uppercase; letter-spacing:.12em;
+  color:var(--ink-3); margin-bottom:6px;}
+.fd-uni .cam{top:2px;}
+.fd-nome{display:block; font-family:Cinzel,Georgia,serif; font-weight:800; line-height:1.05;
+  font-size:clamp(1.3rem,4.4vw,2rem); color:var(--titulo);}
+.fd-campanha{margin:6px 0 0; font-size:.76rem; color:var(--ink-2);
+  font-variant-numeric:tabular-nums;}
+.fd-caminho{margin:2px 0 0; font-size:.76rem; color:var(--ink-3);}
+.fd-craque{margin:8px 0 0; font-size:.78rem; color:var(--ouro-txt);}
+.fd-craque b{color:var(--ouro);}
+.fd-x{align-self:center; font-family:Cinzel,Georgia,serif; font-size:1.5rem;
+  color:var(--ouro); opacity:.75;}
+.fd-nota{margin:0; padding:12px 20px 14px; border-top:1px dashed rgba(232,184,90,.25);
+  font-size:.78rem; line-height:1.45; color:var(--ink-3);}
+.fd-nota b{color:var(--ink-2);}
+/* quem sobe sobre o hero agora e o cartao da final; o quadro de campeao vem depois dele
+   e precisa perder o margin-top negativo, senao cobre a nota do rodape da final. */
+.fd + .campeoes{margin-top:24px;}
+/* no celular os dois times empilham e o "x" vira um separador no meio */
+@media (max-width:560px){
+  .fd-duelo{grid-template-columns:1fr; gap:4px; padding:16px;}
+  .fd-time.dir{text-align:left;}
+  .fd-x{justify-self:start; font-size:1.1rem; padding:2px 0;}
+}
+
+/* mata-mata: nome da fase em cima do confronto e o time que ainda nao foi definido */
+.fase{grid-column:1/-1; font-size:.62rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.11em; color:var(--ouro); text-align:center;}
+.adefinir{font-style:normal; font-weight:600; color:var(--ink-3);}
+.hora{display:inline-block; margin-right:7px; padding:0 6px; border-radius:5px; border:1px solid var(--linha);
+  font-variant-numeric:tabular-nums; color:var(--ink-2); letter-spacing:0;}
+
+/* ---------- uniforme ---------- */
+.cam{display:inline-block; width:10px; height:10px; border-radius:3px; position:relative; top:1px; border:1px solid var(--cam-borda);}
+.cam.br{background:var(--cam-branco);}
+.cam.az{background:var(--cam-azul); border-color:var(--cam-azul);}
+.placar .cam.br{border-color:rgba(255,255,255,.6);}
+.prox .cam{top:0;}
+
+/* ---------- rankings ---------- */
+.rankings{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:start;}
+.rank{background:var(--cartao); border:1px solid var(--linha); border-radius:16px; padding:16px; box-shadow:var(--sombra); min-width:0;}
+.rank h3{margin:0; font-family:Montserrat,system-ui,sans-serif; font-weight:800; font-size:1rem; color:var(--titulo);}
+.rank-dica{margin:3px 0 12px; font-size:.76rem; color:var(--ink-3);}
+.podio{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+.podio li{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:center;
+  padding:9px 10px; border-radius:12px; background:var(--zebra); border:1px solid var(--linha-2);}
+.podio li.p1{background:var(--ouro-bg); border-color:var(--ouro);}
+.av{width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:Montserrat,system-ui,sans-serif; font-weight:800; font-size:.8rem; color:#fff; background:var(--marinho-forte);}
+.p1 .av{background:var(--ouro); color:#1A1404;}
+.p2 .av{background:#8E9AAE;}
+.p3 .av{background:#B07A4A;}
+.pn{min-width:0; display:flex; flex-direction:column;}
+.pn b{font-weight:700; overflow-wrap:anywhere; line-height:1.2;}
+.pn small{font-size:.66rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-3);}
+.pv{font-family:Montserrat,system-ui,sans-serif; font-weight:800; font-size:1.4rem; color:var(--titulo);
+  text-align:right; line-height:1; font-variant-numeric:tabular-nums;}
+.pv small{display:block; font-size:.58rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-3); margin-top:2px;}
+.completo{margin-top:10px;}
+.completo summary{cursor:pointer; font-size:.8rem; font-weight:700; color:var(--marinho); padding:6px 2px; list-style:none;}
+.completo summary::-webkit-details-marker{display:none;}
+.completo summary::before{content:"+ ";}
+.completo[open] summary::before{content:"− ";}
+.completo table{font-size:.84rem;}
+.completo td,.completo th{padding:7px 6px;}
+
+/* ---------- times ---------- */
+.times{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px;}
+.time{background:var(--cartao); border:1px solid var(--linha); border-radius:16px; overflow:hidden;}
+.time-cab{display:flex; align-items:center; gap:10px; padding:12px 14px;
+  background:linear-gradient(135deg,var(--hero-1),var(--hero-2)); color:#fff;}
+.time-cab b{font-family:Montserrat,system-ui,sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:.02em;}
+.time-n{width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+  background:var(--ouro); color:#1A1404; font-weight:800; font-size:.78rem;}
+.time ul{list-style:none; margin:0; padding:10px 14px 14px; display:flex; flex-direction:column; gap:6px;}
+.time li{display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:10px; font-size:.88rem;}
+.vaga{font-size:.64rem; font-weight:700; color:var(--ink-2); background:var(--cinza-bg); padding:2px 6px;
+  border-radius:5px; min-width:2.6em; text-align:center;}
+.jogador{color:var(--ink); overflow-wrap:anywhere; line-height:1.2;}
+
+/* ---------- lances (faixa da GS na Area) ---------- */
+.gs-faixa{margin-top:64px; padding:48px 0 52px; color:#fff; position:relative; overflow:hidden;
+  background:
+    linear-gradient(115deg, transparent 0 62%, rgba(166,240,0,.10) 62% 66%, transparent 66% 70%, rgba(166,240,0,.06) 70% 72%, transparent 72%),
+    radial-gradient(600px 300px at 10% 0%, rgba(166,240,0,.12), transparent 60%),
+    var(--gs-preto);}
+.gs-cab{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:16px; align-items:center; margin-bottom:22px;}
+.gs-cab img{width:64px; height:64px;}
+.gs-eyebrow{margin:0 0 2px; font-family:Montserrat,system-ui,sans-serif; font-weight:700; font-size:.68rem;
+  text-transform:uppercase; letter-spacing:.18em; color:var(--gs-lima);}
+.gs-cab h2{margin:0; font-family:Montserrat,system-ui,sans-serif; font-weight:800; font-style:italic;
+  text-transform:uppercase; font-size:clamp(1.4rem,3.4vw,2rem); line-height:1.05;}
+.gs-sub{margin:4px 0 0; color:#B9C2B0; font-size:.88rem;}
+.gs-redes{display:flex; gap:8px; flex-wrap:wrap;}
+.btn-gs{font-family:Montserrat,system-ui,sans-serif; font-weight:800; font-size:.78rem; text-transform:uppercase;
+  letter-spacing:.06em; color:#0B0D0C; background:var(--gs-lima); text-decoration:none; padding:9px 16px; border-radius:999px;}
+.btn-gs:hover{filter:brightness(1.1);}
+.videos{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:18px;}
+.reels{display:grid; grid-auto-flow:column; grid-auto-columns:200px; gap:12px; overflow-x:auto;
+  scroll-snap-type:x mandatory; padding-bottom:10px; scrollbar-color:var(--gs-lima) transparent;}
+.lance{display:flex; flex-direction:column; gap:8px; text-decoration:none; color:#fff;
+  scroll-snap-align:start; outline-offset:3px;}
+.lance-img{position:relative; display:block; border-radius:14px; overflow:hidden; background:#1A1D1B;
+  transition:transform .2s ease, box-shadow .2s ease;}
+.lance-img img{width:100%; height:100%; object-fit:cover; transition:transform .35s ease;}
+.lance.reel .lance-img{aspect-ratio:9/16;}
+.lance.video .lance-img{aspect-ratio:16/9;}
+.lance-tit{font-weight:700; font-size:.82rem; line-height:1.3; color:#E4EADB; padding:0 2px;}
+.lance:hover .lance-img{transform:translateY(-3px); box-shadow:0 10px 30px rgba(166,240,0,.18);}
+.lance:hover img{transform:scale(1.04);}
+.lance:hover .lance-tit{color:var(--gs-lima);}
+.play{position:absolute; z-index:1; bottom:10px; right:10px; box-shadow:0 2px 10px rgba(0,0,0,.5); width:32px; height:32px; border-radius:50%;
+  background:var(--gs-lima);}
+.play::before{content:""; position:absolute; left:12px; top:9px; border-left:11px solid #0B0D0C;
+  border-top:7px solid transparent; border-bottom:7px solid transparent;}
+
+/* ---------- multas ---------- */
+.chip{display:inline-flex; align-items:center; gap:6px; font-size:.68rem; text-transform:uppercase;
+  letter-spacing:.08em; font-weight:700; padding:4px 9px; border-radius:999px; white-space:nowrap;}
+.chip i{width:7px; height:7px; border-radius:50%; flex:0 0 auto;}
+.chip.avencer{color:var(--amarelo); background:var(--amarelo-bg);}
+.chip.avencer i{background:var(--amarelo-mk);}
+.chip.hoje{color:var(--vermelho); background:var(--vermelho-bg);}
+.chip.hoje i{background:var(--vermelho-mk);}
+.dias{display:inline-block; font-size:.7rem; font-weight:800; text-transform:uppercase; white-space:nowrap;
+  color:var(--vermelho); background:var(--vermelho-bg); padding:4px 9px; border-radius:999px;}
+#vencidas .rolagem.alerta{border-color:var(--vermelho-mk); border-width:1.5px;}
+.dica.recalc{margin:12px 0 0; font-size:.78rem; color:var(--ink-3);}
+
+/* ---------- rodape ---------- */
+.rodape{margin-top:64px; background:var(--hero-1); color:var(--sobre-escuro-2); padding:32px 0 36px;}
+.rodape-in{display:flex; gap:24px; align-items:center; justify-content:space-between; flex-wrap:wrap;}
+.rodape-oa{display:flex; gap:14px; align-items:flex-start; max-width:620px;}
+.rodape-oa img{width:56px; height:56px; flex:0 0 auto;}
+.rodape-oa p{margin:0; font-size:.8rem; line-height:1.55;}
+.rodape-oa .rodape-nome{font-family:Cinzel,Georgia,serif; font-weight:800; color:#fff; font-size:1.1rem; margin-bottom:4px;}
+.assinatura{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:#fff;
+  background:var(--gs-preto); border:1px solid rgba(166,240,0,.4); padding:8px 16px 8px 14px; border-radius:999px;
+  transition:border-color .15s;}
+.assinatura:hover{border-color:var(--gs-lima);}
+.assinatura span{font-size:.7rem; color:#B9C2B0; text-transform:uppercase; letter-spacing:.08em;}
+.assinatura img{width:32px; height:32px;}
+.assinatura b{font-family:Montserrat,system-ui,sans-serif; font-weight:800; font-style:italic; text-transform:uppercase; color:var(--gs-lima);}
+
+/* ---------- entrada ao rolar ---------- */
+.anima .revela{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+.anima .revela.visivel{opacity:1; transform:none;}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; scroll-behavior:auto !important;}}
+
+/* ---------- tablet ---------- */
+@media (max-width:900px){
+  .rankings{grid-template-columns:minmax(0,1fr);}
+  .numeros{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+/* ---------- celular ---------- */
+@media (max-width:600px){
+  .wrap{padding:0 16px;}
+  .topo-in{gap:10px; height:52px;}
+  .marca span{display:none;}
+  .menu a{padding:6px 9px; font-size:.72rem;}
+  .hero-in{grid-template-columns:auto minmax(0,1fr); gap:14px 16px; padding-top:28px; padding-bottom:36px;}
+  .escudo{width:96px; height:96px;}
+  .numeros dd{font-size:1.6rem;}
+  .numeros dd.txt{font-size:1.05rem;}
+  .prox li{grid-template-columns:44px minmax(0,1fr) auto minmax(0,1fr); gap:6px; font-size:.82rem;}
+  section{margin-top:44px;}
+  .campeoes{margin-top:-20px;}
+  .placares{grid-template-columns:minmax(0,1fr);}
+  .placar{padding:14px 14px 16px;}
+  .placar-corpo{gap:8px;}
+  .placar-time b{font-size:.9rem; overflow-wrap:normal; word-break:normal; hyphens:none;}
+  .placar-gols{gap:5px;}
+  .placar-gols span{font-size:1.75rem; padding:5px 6px; min-width:1.3em;}
+  table{min-width:0;}
+  td,thead th{padding:9px 6px;}
+  /* classificacao: fica #, TIME, PTS, J, SG */
+  #classificacao th:nth-child(5),#classificacao td:nth-child(5),
+  #classificacao th:nth-child(6),#classificacao td:nth-child(6),
+  #classificacao th:nth-child(7),#classificacao td:nth-child(7),
+  #classificacao th:nth-child(8),#classificacao td:nth-child(8),
+  #classificacao th:nth-child(9),#classificacao td:nth-child(9),
+  #classificacao th:nth-child(11),#classificacao td:nth-child(11),
+  #classificacao th:nth-child(12),#classificacao td:nth-child(12){display:none;}
+  /* multas: fica ATLETA, VALOR, SITUACAO */
+  #multas th:nth-child(2),#multas td:nth-child(2),#multas th:nth-child(4),#multas td:nth-child(4),
+  #vencidas th:nth-child(2),#vencidas td:nth-child(2),#vencidas th:nth-child(4),#vencidas td:nth-child(4){display:none;}
+  .gs-cab{grid-template-columns:auto minmax(0,1fr);}
+  .gs-redes{grid-column:1/-1;}
+  .gs-cab img{width:52px; height:52px;}
+  .videos{grid-template-columns:minmax(0,1fr);}
+  .reels{grid-auto-columns:62%;}
+  .rodape-in{flex-direction:column; align-items:flex-start;}
+}
+
+/* =================== camada GS na Area =================== */
+/* fundo da pagina: riscos diagonais em verde-lima nas laterais, como nas artes da GS */
+body{background:
+  linear-gradient(115deg, rgba(166,240,0,.07) 0 2%, transparent 2% 4%, rgba(166,240,0,.05) 4% 5%, transparent 5%) fixed,
+  linear-gradient(295deg, rgba(166,240,0,.07) 0 2%, transparent 2% 4%, rgba(166,240,0,.05) 4% 5%, transparent 5%) fixed,
+  radial-gradient(900px 500px at 50% 0%, rgba(166,240,0,.06), transparent 70%) fixed,
+  var(--fundo);}
+/* faixa "administrado por" acima do menu */
+.gs-barra{background:#000; border-bottom:1px solid rgba(166,240,0,.35); font-size:.74rem; color:#B9C2B0;}
+.gs-barra-in{display:flex; align-items:center; gap:10px; min-height:38px;}
+.gs-barra img{width:26px; height:26px;}
+.gs-barra b{font-family:Montserrat,system-ui,sans-serif; font-weight:800; font-style:italic; text-transform:uppercase; color:var(--gs-lima); letter-spacing:.02em;}
+.gs-barra-redes{margin-left:auto; display:flex; gap:6px;}
+.gs-barra-redes a{color:#0B0D0C; background:var(--gs-lima); text-decoration:none; font-weight:800; font-size:.66rem;
+  text-transform:uppercase; letter-spacing:.06em; padding:4px 10px; border-radius:999px;}
+.menu a.ativo{background:var(--gs-lima); color:#0B0D0C;}
+.menu a:hover{background:#1E2420; color:#fff;}
+.sec-cab h2::before{background:var(--gs-lima); transform:skewX(-14deg);}
+/* hero: estadio da GS ao fundo, escurecido no centro onde fica o texto */
+.hero{background:
+    linear-gradient(180deg, rgba(11,13,12,.55), rgba(11,13,12,.35) 40%, rgba(11,13,12,.92) 100%),
+    radial-gradient(ellipse at 50% 45%, rgba(0,0,0,.6), transparent 70%),
+    url("img/estadio-gs.jpg") center 40%/cover no-repeat, #0B0D0C;
+  border-bottom:2px solid var(--gs-lima);}
+.hero::before{display:none;}
+.numeros div{background:rgba(11,13,12,.6); border-color:rgba(166,240,0,.25); backdrop-filter:blur(4px);}
+.numeros dt{color:var(--gs-lima);}
+.prox{background:rgba(11,13,12,.7); border-color:rgba(232,184,90,.55);}
+/* placares e times em grafite com detalhe lima */
+.placar{background:linear-gradient(140deg,#151A16,#1E2620); border:1px solid #2A332C; border-top:3px solid var(--gs-lima);}
+.placar-gols span.venceu{background:var(--gs-lima); color:#0B0D0C;}
+.time-cab{background:linear-gradient(135deg,#151A16,#222B23); border-bottom:2px solid var(--gs-lima);}
+.av{background:#2A332C;}
+.completo summary{color:var(--gs-lima);}
+.campeoes{background:var(--cartao);}
+.rodada.proxima{border-color:var(--gs-lima); background:linear-gradient(180deg,#1C2615,var(--cartao) 60%);}
+.selo-prox{background:var(--gs-lima);}
+.jp{background:#222925;}
+/* rodape: assinatura grande da GS */
+.rodape{background:#000; border-top:2px solid var(--gs-lima);}
+.rodape-gs{display:flex; align-items:center; gap:16px; padding-bottom:22px; margin-bottom:22px; border-bottom:1px solid #1F2421;}
+.rodape-gs img{width:72px; height:72px;}
+.rodape-gs p{margin:0; color:#B9C2B0; font-size:.85rem;}
+.rodape-gs .rg-tit{font-family:Montserrat,system-ui,sans-serif; font-weight:800; font-style:italic; text-transform:uppercase;
+  color:#fff; font-size:1.2rem;}
+.rodape-gs .rg-tit span{color:var(--gs-lima);}
+@media (max-width:600px){
+  .gs-barra-in{font-size:.68rem;}
+  .gs-barra .so-desk{display:none;}
+  .rodape-gs img{width:56px; height:56px;}
+}
+
+/* botoes das redes com icone */
+.btn-gs,.btn-rede{display:inline-flex; align-items:center; gap:7px; --ico-fundo:#A6F000;}
+.btn-gs .ico{width:18px; height:18px;}
+.btn-rede{color:#0B0D0C !important;}
+.btn-rede .ico{width:15px; height:15px;}
+.gs-barra-redes a{padding:4px 11px 4px 8px;}
+.rodape-redes{margin-left:auto;}
+@media (max-width:600px){
+  .btn-rede span{display:none;}
+  .gs-barra-redes a{padding:5px 7px;}
+  .rodape-gs{flex-wrap:wrap;}
+  .rodape-redes{margin-left:0;}
+}
+
+/* ---------- lances girando (a cada 5s, controlado pelo script.js) ----------
+   Videos: 4 grandes em 2x2; o script tira o 1o da fila e manda para o fim, entao a janela de
+   4 vai andando pelos 5+ videos. Sem JS (classe .gira ausente) aparecem todos, nada some. */
+.videos.gira .lance:nth-child(n+5){display:none;}
+.videos{transition:opacity .35s ease;}
+.videos.trocando{opacity:0;}
+/* reels: faixa menor que anda um card por vez */
+.reels{grid-auto-columns:168px; scroll-behavior:smooth;}
+.reels .lance-tit{font-size:.76rem;}
+@media (max-width:600px){ .reels{grid-auto-columns:46%;} }
+
+/* celular: o menu passa da tela e anda sozinho (script.js). Esmaecido nas duas bordas para o
+   texto entrar e sair suave. */
+@media (max-width:600px){
+  .menu{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);
+        mask-image:linear-gradient(90deg,#000 82%,transparent); padding-right:28px;}
+  .menu.passando{padding-right:0; scroll-behavior:auto;
+        -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 88%,transparent);
+        mask-image:linear-gradient(90deg,transparent,#000 5%,#000 88%,transparent);}
+  .menu a{letter-spacing:.03em;}
+}
+
+/* ---------- pagina do anual ---------- */
+.hero.anual{text-align:left;}
+.hero.anual .hero-in{grid-template-columns:auto minmax(0,1fr);}
+.premios.ano{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+.rank-ano{margin-top:34px;}
+.lista-ano table{width:100%;}
+.lista-ano td.p{width:2.6rem; color:var(--ink-3); font-variant-numeric:tabular-nums;}
+.lista-ano td.nm{font-weight:650; color:var(--titulo);}
+.lista-ano td.n{text-align:right; font-variant-numeric:tabular-nums; font-weight:700;
+  white-space:nowrap;}
+.lista-ano td.det{text-align:right; color:var(--ink-3); font-size:.82rem;
+  font-variant-numeric:tabular-nums; white-space:nowrap;}
+.com-lider tbody tr:nth-child(1) td.nm,
+.com-lider tbody tr:nth-child(1) td.n{color:var(--ouro);}
+/* o "ver os outros N" e so um checkbox escondido: sem JavaScript, funciona com o
+   teclado e nao quebra se o script nao carregar. */
+.lista-ano .chk{position:absolute; opacity:0; pointer-events:none;}
+.ver-mais{margin:0; border-top:1px solid var(--linha-2);}
+.ver-mais label{display:block; padding:11px 14px; cursor:pointer; text-align:center;
+  font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--marinho);}
+.ver-mais label:hover{background:var(--zebra);}
+.lista-ano:has(.chk:checked) tr.escondida{display:table-row;}
+.lista-ano:has(.chk:checked) .ver-mais label{color:var(--ink-3);}
+.lista-ano:has(.chk:checked) .ver-mais label::after{content:" (recolher)";}
+tr.escondida{display:none;}
+.chk:focus-visible + *, .ver-mais label:focus-within{outline:2px solid var(--ouro);}
+/* navegador sem :has() mostra tudo, que e melhor que esconder sem poder abrir */
+@supports not (selector(:has(*))){
+  tr.escondida{display:table-row;}
+  .ver-mais{display:none;}
+}
+.atalhos{display:flex; flex-wrap:wrap; gap:8px; margin:26px 0 0;}
+.atalhos a{display:inline-block; padding:7px 13px; border:1px solid var(--linha);
+  border-radius:999px; background:var(--cartao); color:var(--ink-2);
+  text-decoration:none; font-size:.78rem; font-weight:650;}
+.atalhos a:hover{border-color:var(--ouro); color:var(--ouro-txt);}
+</style>
+</head>
+<body>
+
+<div class="topo">
+  <div class="wrap topo-in">
+    <a class="marca" href="index.html">
+      <img src="img/escudo-os-amigos.png" alt="" width="30" height="30">Os Amigos</a>
+    <nav class="menu">
+      <a href="index.html">Campeonato</a>
+      <a href="#arti">Artilheiros</a>
+      <a href="#cavalo">Cavalo</a>
+      <a href="#gol-menos">Goleiros</a>
+    </nav>
+    <div class="gs-barra-redes"><a class="btn-rede" href="https://www.instagram.com/gsnaarea/" target="_blank" rel="noopener" aria-label="Instagram da GS na Área"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg><span>Instagram</span></a><a class="btn-rede" href="https://www.youtube.com/@GSnaAreaOficial" target="_blank" rel="noopener" aria-label="YouTube da GS na Área"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 8.6v6.8l5.8-3.4z" fill="var(--ico-fundo,#A6F000)"/></svg><span>YouTube</span></a></div>
+  </div>
+</div>
+
+<header class="hero anual">
+  <div class="wrap hero-in">
+    <img class="escudo" src="img/escudo-os-amigos.png" alt="Escudo Os Amigos, 1980" width="180" height="180">
+    <div class="hero-txt">
+      <p class="eyebrow">Prêmios do ano</p>
+      <h1>Anual 2026</h1>
+      <p class="edicao">8 campeonatos · atualizado em 23/12/2026</p>
+    </div>
+    <dl class="numeros">
+      <div><dt>Campeonatos</dt><dd>8</dd></div>
+      <div><dt>Jogos</dt><dd>46</dd></div>
+      <div><dt>Gols</dt><dd>1026</dd></div>
+      <div><dt>Atletas</dt><dd>44</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="campeoes revela" id="campeoes">
+    <div class="campeoes-cab">
+      <span class="trofeu" aria-hidden="true">&#127942;</span>
+      <div><h2>Os campeões do ano</h2>
+        <p class="campeoes-de">2026 · 8 campeonatos</p></div>
+    </div>
+    <div class="premios ano">
+        <div class="premio">
+          <p class="premio-rot"><span aria-hidden="true">&#9917;</span> Artilheiro</p>
+          <p class="premio-nome">Higor</p>
+          <p class="premio-det">107 gols</p>
+        </div>
+        <div class="premio">
+          <p class="premio-rot"><span aria-hidden="true">&#127919;</span> Garçom</p>
+          <p class="premio-nome">Eduardo</p>
+          <p class="premio-det">15 assistências</p>
+        </div>
+        <div class="premio">
+          <p class="premio-rot"><span aria-hidden="true">&#128052;</span> Cavalo</p>
+          <p class="premio-nome">Ronaldo</p>
+          <p class="premio-det">22 cartões (vermelho vale 2)</p>
+        </div>
+        <div class="premio">
+          <p class="premio-rot"><span aria-hidden="true">&#128123;</span> Sumiço</p>
+          <p class="premio-nome">R. Hortega</p>
+          <p class="premio-det">10 faltas</p>
+        </div>
+        <div class="premio">
+          <p class="premio-rot"><span aria-hidden="true">&#129508;</span> Goleiro menos vazado</p>
+          <p class="premio-nome">Renatinho</p>
+          <p class="premio-det">4,15 gols por jogo</p>
+          <p class="premio-obs">112 sofridos em 27 jogos</p>
+        </div>
+        <div class="premio">
+          <p class="premio-rot"><span aria-hidden="true">&#128182;</span> Maior multa</p>
+          <p class="premio-nome">Ronaldo</p>
+          <p class="premio-det">R$ 355,00</p>
+        </div>
+    </div>
+  </section>
+
+  <p class="atalhos">
+    <a href="#arti">Artilheiros</a><a href="#garcom">Garçom</a><a href="#cavalo">Cavalo</a>
+    <a href="#sumico">Sumiço</a><a href="#gol-menos">Goleiros</a><a href="#multas">Multas</a>
+  </p>
+
+  <section id="arti" class="rank-ano revela">
+    <div class="sec-cab"><h2>Artilheiros do ano</h2><p>Todos os gols de 2026, somando os 8 campeonatos.</p></div>
+    <div class="rolagem cartao lista-ano com-lider">
+      <table>
+        <thead><tr><th>#</th><th>Atleta</th><th>Gols</th></tr></thead>
+        <tbody><tr><td class="p">1</td><td class="nm">Higor</td><td class="n">107</td></tr><tr><td class="p">2</td><td class="nm">Eduardo</td><td class="n">83</td></tr><tr><td class="p">3</td><td class="nm">Thiaguinho</td><td class="n">76</td></tr><tr><td class="p">4</td><td class="nm">Vitinho</td><td class="n">73</td></tr><tr><td class="p">5</td><td class="nm">Bel</td><td class="n">63</td></tr><tr><td class="p">5</td><td class="nm">Yvison</td><td class="n">63</td></tr><tr><td class="p">7</td><td class="nm">R. Pardinho</td><td class="n">55</td></tr><tr><td class="p">8</td><td class="nm">Victor P</td><td class="n">46</td></tr><tr><td class="p">9</td><td class="nm">Diego</td><td class="n">45</td></tr><tr><td class="p">10</td><td class="nm">Naldo</td><td class="n">42</td></tr><tr class="escondida"><td class="p">10</td><td class="nm">Ronaldo</td><td class="n">42</td></tr><tr class="escondida"><td class="p">12</td><td class="nm">Leo S</td><td class="n">30</td></tr><tr class="escondida"><td class="p">12</td><td class="nm">Leonardo</td><td class="n">30</td></tr><tr class="escondida"><td class="p">14</td><td class="nm">R. Palmieri</td><td class="n">27</td></tr><tr class="escondida"><td class="p">14</td><td class="nm">Sonata</td><td class="n">27</td></tr><tr class="escondida"><td class="p">16</td><td class="nm">Dani</td><td class="n">25</td></tr><tr class="escondida"><td class="p">17</td><td class="nm">Lucas</td><td class="n">24</td></tr><tr class="escondida"><td class="p">18</td><td class="nm">R. Faria</td><td class="n">23</td></tr><tr class="escondida"><td class="p">19</td><td class="nm">F. Pardinho</td><td class="n">22</td></tr><tr class="escondida"><td class="p">20</td><td class="nm">Douglas</td><td class="n">21</td></tr><tr class="escondida"><td class="p">21</td><td class="nm">João</td><td class="n">18</td></tr><tr class="escondida"><td class="p">22</td><td class="nm">Japa</td><td class="n">15</td></tr><tr class="escondida"><td class="p">23</td><td class="nm">Claudinho</td><td class="n">13</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Bolivia</td><td class="n">7</td></tr><tr class="escondida"><td class="p">25</td><td class="nm">Renatinho</td><td class="n">6</td></tr><tr class="escondida"><td class="p">26</td><td class="nm">Deivison</td><td class="n">5</td></tr><tr class="escondida"><td class="p">26</td><td class="nm">Lucas Reis</td><td class="n">5</td></tr><tr class="escondida"><td class="p">26</td><td class="nm">Luis Henrique</td><td class="n">5</td></tr><tr class="escondida"><td class="p">26</td><td class="nm">R. Bezerra</td><td class="n">5</td></tr><tr class="escondida"><td class="p">26</td><td class="nm">R. Hortega</td><td class="n">5</td></tr><tr class="escondida"><td class="p">26</td><td class="nm">Vitão</td><td class="n">5</td></tr><tr class="escondida"><td class="p">32</td><td class="nm">Alan</td><td class="n">3</td></tr><tr class="escondida"><td class="p">32</td><td class="nm">Tatoh</td><td class="n">3</td></tr><tr class="escondida"><td class="p">34</td><td class="nm">Felipe</td><td class="n">2</td></tr><tr class="escondida"><td class="p">34</td><td class="nm">J. Pedro</td><td class="n">2</td></tr><tr class="escondida"><td class="p">34</td><td class="nm">Junior</td><td class="n">2</td></tr><tr class="escondida"><td class="p">37</td><td class="nm">Sena</td><td class="n">1</td></tr></tbody>
+      </table>
+      <p class="ver-mais"><label>Ver os outros 27<input type="checkbox" class="chk"></label></p>
+    </div>
+  </section>
+  <section id="garcom" class="rank-ano revela">
+    <div class="sec-cab"><h2>Troféu do Garçom</h2><p>Quem deu o passe do gol. A contagem começa no C3-2026: a tabela antiga não registrava assistência.</p></div>
+    <div class="rolagem cartao lista-ano com-lider">
+      <table>
+        <thead><tr><th>#</th><th>Atleta</th><th>Assist.</th></tr></thead>
+        <tbody><tr><td class="p">1</td><td class="nm">Eduardo</td><td class="n">15</td></tr><tr><td class="p">2</td><td class="nm">Bel</td><td class="n">13</td></tr><tr><td class="p">3</td><td class="nm">Yvison</td><td class="n">11</td></tr><tr><td class="p">4</td><td class="nm">Sonata</td><td class="n">11</td></tr><tr><td class="p">5</td><td class="nm">Vitinho</td><td class="n">11</td></tr><tr><td class="p">6</td><td class="nm">Thiaguinho</td><td class="n">11</td></tr><tr><td class="p">7</td><td class="nm">Victor P</td><td class="n">9</td></tr><tr><td class="p">8</td><td class="nm">R. Palmieri</td><td class="n">7</td></tr><tr><td class="p">9</td><td class="nm">Naldo</td><td class="n">7</td></tr><tr><td class="p">10</td><td class="nm">Diego</td><td class="n">6</td></tr><tr class="escondida"><td class="p">11</td><td class="nm">Douglas</td><td class="n">6</td></tr><tr class="escondida"><td class="p">12</td><td class="nm">R. Pardinho</td><td class="n">5</td></tr><tr class="escondida"><td class="p">13</td><td class="nm">Higor</td><td class="n">5</td></tr><tr class="escondida"><td class="p">14</td><td class="nm">Ronaldo</td><td class="n">5</td></tr><tr class="escondida"><td class="p">15</td><td class="nm">Dani</td><td class="n">5</td></tr></tbody>
+      </table>
+      <p class="ver-mais"><label>Ver os outros 5<input type="checkbox" class="chk"></label></p>
+    </div>
+  </section>
+  <section id="cavalo" class="rank-ano revela">
+    <div class="sec-cab"><h2>Cavalo do ano</h2><p>Amarelo vale 1, vermelho vale 2. Empate em pontos se decide por quem tem mais cartões.</p></div>
+    <div class="rolagem cartao lista-ano com-lider">
+      <table>
+        <thead><tr><th>#</th><th>Atleta</th><th>Pontos</th><th>Cartões</th></tr></thead>
+        <tbody><tr><td class="p">1</td><td class="nm">Ronaldo</td><td class="n">22</td><td class="det">18A · 2V</td></tr><tr><td class="p">2</td><td class="nm">Eduardo</td><td class="n">22</td><td class="det">16A · 3V</td></tr><tr><td class="p">3</td><td class="nm">Thiaguinho</td><td class="n">21</td><td class="det">15A · 3V</td></tr><tr><td class="p">4</td><td class="nm">Higor</td><td class="n">16</td><td class="det">14A · 1V</td></tr><tr><td class="p">5</td><td class="nm">Naldo</td><td class="n">16</td><td class="det">12A · 2V</td></tr><tr><td class="p">6</td><td class="nm">Yvison</td><td class="n">14</td><td class="det">12A · 1V</td></tr><tr><td class="p">7</td><td class="nm">R. Faria</td><td class="n">13</td><td class="det">7A · 3V</td></tr><tr><td class="p">8</td><td class="nm">R. Palmieri</td><td class="n">12</td><td class="det">10A · 1V</td></tr><tr><td class="p">9</td><td class="nm">Sonata</td><td class="n">11</td><td class="det">7A · 2V</td></tr><tr><td class="p">10</td><td class="nm">Lucas</td><td class="n">8</td><td class="det">8A · 0V</td></tr><tr class="escondida"><td class="p">11</td><td class="nm">R. Pardinho</td><td class="n">7</td><td class="det">5A · 1V</td></tr><tr class="escondida"><td class="p">12</td><td class="nm">Diego</td><td class="n">6</td><td class="det">6A · 0V</td></tr><tr class="escondida"><td class="p">12</td><td class="nm">Japa</td><td class="n">6</td><td class="det">6A · 0V</td></tr><tr class="escondida"><td class="p">14</td><td class="nm">Bel</td><td class="n">6</td><td class="det">4A · 1V</td></tr><tr class="escondida"><td class="p">15</td><td class="nm">Douglas</td><td class="n">5</td><td class="det">5A · 0V</td></tr><tr class="escondida"><td class="p">15</td><td class="nm">Leo S</td><td class="n">5</td><td class="det">5A · 0V</td></tr><tr class="escondida"><td class="p">17</td><td class="nm">João</td><td class="n">4</td><td class="det">4A · 0V</td></tr><tr class="escondida"><td class="p">18</td><td class="nm">Alan</td><td class="n">3</td><td class="det">3A · 0V</td></tr><tr class="escondida"><td class="p">18</td><td class="nm">Bolivia</td><td class="n">3</td><td class="det">3A · 0V</td></tr><tr class="escondida"><td class="p">18</td><td class="nm">Dani</td><td class="n">3</td><td class="det">3A · 0V</td></tr><tr class="escondida"><td class="p">18</td><td class="nm">F. Pardinho</td><td class="n">3</td><td class="det">3A · 0V</td></tr><tr class="escondida"><td class="p">18</td><td class="nm">R. Bezerra</td><td class="n">3</td><td class="det">3A · 0V</td></tr><tr class="escondida"><td class="p">23</td><td class="nm">R. Hortega</td><td class="n">3</td><td class="det">1A · 1V</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Claudinho</td><td class="n">2</td><td class="det">2A · 0V</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Felipe</td><td class="n">2</td><td class="det">2A · 0V</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Junior</td><td class="n">2</td><td class="det">2A · 0V</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Nicolas</td><td class="n">2</td><td class="det">2A · 0V</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Victor P</td><td class="n">2</td><td class="det">2A · 0V</td></tr><tr class="escondida"><td class="p">29</td><td class="nm">Fernando</td><td class="n">2</td><td class="det">0A · 1V</td></tr><tr class="escondida"><td class="p">29</td><td class="nm">Robson</td><td class="n">2</td><td class="det">0A · 1V</td></tr><tr class="escondida"><td class="p">31</td><td class="nm">Deivison</td><td class="n">1</td><td class="det">1A · 0V</td></tr><tr class="escondida"><td class="p">31</td><td class="nm">Juscelino</td><td class="n">1</td><td class="det">1A · 0V</td></tr><tr class="escondida"><td class="p">31</td><td class="nm">Renatinho</td><td class="n">1</td><td class="det">1A · 0V</td></tr></tbody>
+      </table>
+      <p class="ver-mais"><label>Ver os outros 23<input type="checkbox" class="chk"></label></p>
+    </div>
+  </section>
+  <section id="sumico" class="rank-ano revela">
+    <div class="sec-cab"><h2>Sumiço do ano</h2><p>Faltas sem justificativa, que é o que gera multa.</p></div>
+    <div class="rolagem cartao lista-ano com-lider">
+      <table>
+        <thead><tr><th>#</th><th>Atleta</th><th>Faltas</th></tr></thead>
+        <tbody><tr><td class="p">1</td><td class="nm">R. Hortega</td><td class="n">10</td></tr><tr><td class="p">2</td><td class="nm">R. Faria</td><td class="n">8</td></tr><tr><td class="p">2</td><td class="nm">Robson</td><td class="n">8</td></tr><tr><td class="p">4</td><td class="nm">Claudinho</td><td class="n">6</td></tr><tr><td class="p">4</td><td class="nm">Tatoh</td><td class="n">6</td></tr><tr><td class="p">6</td><td class="nm">Bolivia</td><td class="n">4</td></tr><tr><td class="p">6</td><td class="nm">Dani</td><td class="n">4</td></tr><tr><td class="p">6</td><td class="nm">R. Pardinho</td><td class="n">4</td></tr><tr><td class="p">6</td><td class="nm">Vitinho</td><td class="n">4</td></tr><tr><td class="p">10</td><td class="nm">Alan</td><td class="n">3</td></tr><tr class="escondida"><td class="p">10</td><td class="nm">Bel</td><td class="n">3</td></tr><tr class="escondida"><td class="p">10</td><td class="nm">Junior</td><td class="n">3</td></tr><tr class="escondida"><td class="p">10</td><td class="nm">Lucas</td><td class="n">3</td></tr><tr class="escondida"><td class="p">10</td><td class="nm">Naldo</td><td class="n">3</td></tr><tr class="escondida"><td class="p">10</td><td class="nm">Yvison</td><td class="n">3</td></tr><tr class="escondida"><td class="p">16</td><td class="nm">Douglas</td><td class="n">2</td></tr><tr class="escondida"><td class="p">16</td><td class="nm">Higor</td><td class="n">2</td></tr><tr class="escondida"><td class="p">16</td><td class="nm">Japa</td><td class="n">2</td></tr><tr class="escondida"><td class="p">16</td><td class="nm">Leo S</td><td class="n">2</td></tr><tr class="escondida"><td class="p">16</td><td class="nm">Ronaldo</td><td class="n">2</td></tr><tr class="escondida"><td class="p">16</td><td class="nm">Thiego</td><td class="n">2</td></tr><tr class="escondida"><td class="p">16</td><td class="nm">Victor P</td><td class="n">2</td></tr><tr class="escondida"><td class="p">16</td><td class="nm">Vitão</td><td class="n">2</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Deivison</td><td class="n">1</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Diego</td><td class="n">1</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Felipe</td><td class="n">1</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Fernando</td><td class="n">1</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">J. Pedro</td><td class="n">1</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">João</td><td class="n">1</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Leonardo</td><td class="n">1</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Lucas Reis</td><td class="n">1</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Sena</td><td class="n">1</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Thiaguinho</td><td class="n">1</td></tr></tbody>
+      </table>
+      <p class="ver-mais"><label>Ver os outros 23<input type="checkbox" class="chk"></label></p>
+    </div>
+  </section>
+  <section id="gol-menos" class="rank-ano revela">
+    <div class="sec-cab"><h2>Goleiro menos vazado</h2><p>Média de gols sofridos por jogo, não o total: quem pegou poucos jogos não concorre de igual para igual com quem pegou o ano inteiro. Entra quem defendeu pelo menos 23 jogos.</p></div>
+    <div class="rolagem cartao lista-ano com-lider">
+      <table>
+        <thead><tr><th>#</th><th>Goleiro</th><th>Média</th><th>Gols sofridos</th></tr></thead>
+        <tbody><tr><td class="p">1</td><td class="nm">Renatinho</td><td class="n">4,15</td><td class="det">112 em 27 jogos</td></tr><tr><td class="p">2</td><td class="nm">Alan</td><td class="n">4,53</td><td class="det">172 em 38 jogos</td></tr><tr><td class="p">3</td><td class="nm">R. Hortega</td><td class="n">5,55</td><td class="det">261 em 47 jogos</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="gol-mais" class="rank-ano revela">
+    <div class="sec-cab"><h2>Goleiro mais vazado</h2><p>A mesma tabela de trás para a frente.</p></div>
+    <div class="rolagem cartao lista-ano com-lider">
+      <table>
+        <thead><tr><th>#</th><th>Goleiro</th><th>Média</th><th>Gols sofridos</th></tr></thead>
+        <tbody><tr><td class="p">1</td><td class="nm">R. Hortega</td><td class="n">5,55</td><td class="det">261 em 47 jogos</td></tr><tr><td class="p">2</td><td class="nm">Alan</td><td class="n">4,53</td><td class="det">172 em 38 jogos</td></tr><tr><td class="p">3</td><td class="nm">Renatinho</td><td class="n">4,15</td><td class="det">112 em 27 jogos</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="gol-outros" class="rank-ano revela">
+    <div class="sec-cab"><h2>Os outros goleiros</h2><p>Pegaram menos de 23 jogos, então não concorreram ao prêmio. A lista sai por média, igual às de cima — alguns aqui têm média melhor que a dos premiados.</p></div>
+    <div class="rolagem cartao lista-ano">
+      <table>
+        <thead><tr><th>#</th><th>Goleiro</th><th>Média</th><th>Gols sofridos</th></tr></thead>
+        <tbody><tr><td class="p">·</td><td class="nm">Soares</td><td class="n">4,00</td><td class="det">24 em 6 jogos</td></tr><tr><td class="p">·</td><td class="nm">R. Pardinho</td><td class="n">4,17</td><td class="det">25 em 6 jogos</td></tr><tr><td class="p">·</td><td class="nm">Felipe</td><td class="n">4,50</td><td class="det">63 em 14 jogos</td></tr><tr><td class="p">·</td><td class="nm">Fernando</td><td class="n">7,62</td><td class="det">61 em 8 jogos</td></tr><tr><td class="p">·</td><td class="nm">Thiego</td><td class="n">8,00</td><td class="det">24 em 3 jogos</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="multas" class="rank-ano revela">
+    <div class="sec-cab"><h2>Quem mais tomou multa</h2><p>Soma do ano, paga ou não.</p></div>
+    <div class="rolagem cartao lista-ano com-lider">
+      <table>
+        <thead><tr><th>#</th><th>Atleta</th><th>Total</th></tr></thead>
+        <tbody><tr><td class="p">1</td><td class="nm">Ronaldo</td><td class="n">R$ 355,00</td></tr><tr><td class="p">2</td><td class="nm">Thiaguinho</td><td class="n">R$ 335,00</td></tr><tr><td class="p">3</td><td class="nm">Eduardo</td><td class="n">R$ 330,00</td></tr><tr><td class="p">4</td><td class="nm">R. Faria</td><td class="n">R$ 320,00</td></tr><tr><td class="p">5</td><td class="nm">Higor</td><td class="n">R$ 265,00</td></tr><tr><td class="p">6</td><td class="nm">Yvison</td><td class="n">R$ 255,00</td></tr><tr><td class="p">7</td><td class="nm">Naldo</td><td class="n">R$ 250,00</td></tr><tr><td class="p">8</td><td class="nm">R. Hortega</td><td class="n">R$ 245,00</td></tr><tr><td class="p">9</td><td class="nm">R. Pardinho</td><td class="n">R$ 185,00</td></tr><tr><td class="p">10</td><td class="nm">Lucas</td><td class="n">R$ 180,00</td></tr><tr class="escondida"><td class="p">10</td><td class="nm">R. Palmieri</td><td class="n">R$ 180,00</td></tr><tr class="escondida"><td class="p">12</td><td class="nm">Robson</td><td class="n">R$ 170,00</td></tr><tr class="escondida"><td class="p">13</td><td class="nm">Sonata</td><td class="n">R$ 165,00</td></tr><tr class="escondida"><td class="p">14</td><td class="nm">Bel</td><td class="n">R$ 150,00</td></tr><tr class="escondida"><td class="p">15</td><td class="nm">Claudinho</td><td class="n">R$ 130,00</td></tr><tr class="escondida"><td class="p">15</td><td class="nm">Japa</td><td class="n">R$ 130,00</td></tr><tr class="escondida"><td class="p">17</td><td class="nm">Dani</td><td class="n">R$ 125,00</td></tr><tr class="escondida"><td class="p">18</td><td class="nm">Tatoh</td><td class="n">R$ 120,00</td></tr><tr class="escondida"><td class="p">19</td><td class="nm">Douglas</td><td class="n">R$ 115,00</td></tr><tr class="escondida"><td class="p">19</td><td class="nm">Leo S</td><td class="n">R$ 115,00</td></tr><tr class="escondida"><td class="p">21</td><td class="nm">Diego</td><td class="n">R$ 110,00</td></tr><tr class="escondida"><td class="p">22</td><td class="nm">Alan</td><td class="n">R$ 105,00</td></tr><tr class="escondida"><td class="p">22</td><td class="nm">Bolivia</td><td class="n">R$ 105,00</td></tr><tr class="escondida"><td class="p">24</td><td class="nm">Junior</td><td class="n">R$ 90,00</td></tr><tr class="escondida"><td class="p">25</td><td class="nm">João</td><td class="n">R$ 80,00</td></tr><tr class="escondida"><td class="p">26</td><td class="nm">Victor P</td><td class="n">R$ 70,00</td></tr><tr class="escondida"><td class="p">27</td><td class="nm">Vitinho</td><td class="n">R$ 60,00</td></tr><tr class="escondida"><td class="p">28</td><td class="nm">Fernando</td><td class="n">R$ 50,00</td></tr><tr class="escondida"><td class="p">29</td><td class="nm">F. Pardinho</td><td class="n">R$ 45,00</td></tr><tr class="escondida"><td class="p">29</td><td class="nm">R. Bezerra</td><td class="n">R$ 45,00</td></tr><tr class="escondida"><td class="p">31</td><td class="nm">Thiego</td><td class="n">R$ 40,00</td></tr><tr class="escondida"><td class="p">31</td><td class="nm">Vitão</td><td class="n">R$ 40,00</td></tr><tr class="escondida"><td class="p">33</td><td class="nm">Deivison</td><td class="n">R$ 35,00</td></tr><tr class="escondida"><td class="p">34</td><td class="nm">Felipe</td><td class="n">R$ 30,00</td></tr><tr class="escondida"><td class="p">34</td><td class="nm">Nicolas</td><td class="n">R$ 30,00</td></tr><tr class="escondida"><td class="p">36</td><td class="nm">J. Pedro</td><td class="n">R$ 20,00</td></tr><tr class="escondida"><td class="p">36</td><td class="nm">Leonardo</td><td class="n">R$ 20,00</td></tr><tr class="escondida"><td class="p">36</td><td class="nm">Lucas Reis</td><td class="n">R$ 20,00</td></tr><tr class="escondida"><td class="p">36</td><td class="nm">Sena</td><td class="n">R$ 20,00</td></tr><tr class="escondida"><td class="p">40</td><td class="nm">Juscelino</td><td class="n">R$ 15,00</td></tr><tr class="escondida"><td class="p">40</td><td class="nm">Renatinho</td><td class="n">R$ 15,00</td></tr></tbody>
+      </table>
+      <p class="ver-mais"><label>Ver os outros 31<input type="checkbox" class="chk"></label></p>
+    </div>
+  </section>
+  <p class="dica">Os números somam os 8 campeonatos de 2026:
+  os quatro primeiros vieram da tabela antiga, que guardava só o total de cada campeonato,
+  e os quatro últimos são controlados jogo a jogo nesta planilha.</p>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape-gs">
+      <img src="img/gs-na-area.png" alt="GS na Área" width="72" height="72">
+      <div>
+        <p class="rg-tit">Um site <span>GS na Área</span></p>
+        <p>Criado e administrado por GS na Área. Futebol, melhores momentos e resenha.</p>
+      </div>
+      <div class="gs-redes rodape-redes"><a class="btn-gs" href="https://www.instagram.com/gsnaarea/" target="_blank" rel="noopener" aria-label="Instagram da GS na Área"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg><span>Instagram</span></a><a class="btn-gs" href="https://www.youtube.com/@GSnaAreaOficial" target="_blank" rel="noopener" aria-label="YouTube da GS na Área"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 8.6v6.8l5.8-3.4z" fill="var(--ico-fundo,#A6F000)"/></svg><span>YouTube</span></a></div>
+    </div>
+    <p class="creditos">Os Amigos · desde 1980 · <a href="index.html">voltar ao campeonato</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
